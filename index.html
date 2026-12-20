@@ -6,6 +6,12 @@
 <title>JigiBridge</title>
 <meta name="claude:search" content="A minimal one-page website for JigiBridge, a UK–Mali mentorship hub that connects Malian entrepreneurs with UK mentors and funders for post-funding support. It covers the problem, vision and mission, programme, impact, the founder and how to get involved, with an English and French toggle. Light, minimal white and soft-grey design with blue accents and an illustrated bridge banner.">
 <meta name="description" content="JigiBridge connects Malian entrepreneurs with UK mentors, business leaders and funders for long-term, post-funding support.">
+<meta property="og:title" content="JigiBridge – Connecting Malian entrepreneurs to UK innovation">
+<meta property="og:description" content="Long-term, post-funding mentorship for Malian start-ups and SMEs from UK business experts.">
+<meta property="og:image" content="https://amirkhanworks.github.io/Jigi/bridge.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230071e3'/%3E%3Ctext x='32' y='45' font-family='Arial' font-weight='700' font-size='36' fill='white' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
@@ -17,7 +23,7 @@ h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:600;line-height:1.08
 h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:20px;line-height:1.25}
 p{margin:0 0 1em;max-width:68ch}
 a{color:inherit}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 .band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
 .wrap{max-width:1180px;margin:0 auto}
 .lead{font-size:18px;color:var(--mute)}
@@ -31,7 +37,7 @@ img{max-width:100%;display:block}
 <body>
 
 <style>
-nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.82);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
 nav .wrap{display:flex;align-items:center;gap:20px;min-height:56px}
 .logo{font:600 20px Inter,sans-serif;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
 .logo span{color:var(--blue)}
@@ -40,7 +46,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:56px}
 .lang{display:flex;background:var(--soft);border-radius:999px;padding:3px}
 .lang button{all:unset;cursor:pointer;padding:6px 12px;font-size:13.5px;font-weight:600;min-height:30px;display:flex;align-items:center;border-radius:999px;color:var(--mute)}
 .lang button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
-@media(max-width:860px){.links{display:none}}
+@media(max-width:860px){nav .wrap{flex-wrap:wrap;gap:8px 16px;padding-top:8px}.links{order:3;width:100%;overflow-x:auto;gap:18px;padding:4px 0 10px;scrollbar-width:none}.links a{flex:none}}
 </style>
 <nav aria-label="Main">
  <div class="wrap">
@@ -61,12 +67,13 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:56px}
 <style>
 .hero{background:var(--bg);padding-bottom:0;text-align:center}
 .hero .wrap{display:grid;gap:28px}
-.hero h1{font-size:clamp(38px,6vw,68px);max-width:16ch;margin-inline:auto}
-.hero .lead{max-width:58ch;margin-inline:auto;font-size:19px}
+.hero h1{font-size:clamp(34px,4.8vw,56px);max-width:16ch;margin-inline:auto}
+.hero .lead{max-width:58ch;margin-inline:auto;font-size:clamp(17px,1.6vw,19px)}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;justify-content:center}
 .hero img{width:100%;margin-top:20px;border-radius:22px}
-.hero{padding-bottom:clamp(40px,6vw,80px)}
+.hero{padding-top:clamp(36px,5vw,64px);padding-bottom:clamp(40px,6vw,80px)}
 .tag{font-size:15px;font-weight:500;color:var(--mute);margin-bottom:10px}
+.hero .tag{margin-inline:auto}
 </style>
 <header class="band hero" id="top">
  <div class="wrap">
@@ -75,18 +82,18 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:56px}
    <h1 data-i="h1">Connecting Malian entrepreneurs to UK innovation</h1>
    <p class="lead" data-i="h2">JigiBridge gives young Malian businesses what usually disappears after the funding arrives: long-term mentoring from UK business experts, practical coaching and a path to finance.</p>
    <div class="cta">
-    <a class="btn solid" href="#join" data-i="h3">Become a mentor</a>
-    <a class="btn" href="#join" data-i="h4">Apply as an entrepreneur</a>
-    <a class="btn" href="#join" data-i="h5">Partner with us</a>
+    <a class="btn solid" href="#join" data-role="Mentor" data-i="h3">Become a mentor</a>
+    <a class="btn" href="#join" data-role="Entrepreneur" data-i="h4">Apply as an entrepreneur</a>
+    <a class="btn" href="#join" data-role="Partner / funder" data-i="h5">Partner with us</a>
    </div>
   </div>
-  <img src="hero.jpg" width="1390" height="594" alt="Illustration of Malian entrepreneurs and UK mentors meeting in the middle of a bridge, with Bamako on one side" data-ia="halt">
+  <img src="bridge.jpg" width="1390" height="594" alt="Illustration of Malian entrepreneurs and UK mentors meeting in the middle of a bridge, with Bamako on one side" data-ia="halt">
  </div>
 </header>
 
 <style>
 .prob .wrap{display:grid;gap:36px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:900px){.prob .wrap{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+@media(min-width:900px){.prob .wrap{grid-template-columns:minmax(0,6fr) minmax(0,5fr);align-items:center}}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .stat{background:var(--soft);border-radius:18px;padding:26px}
 .stat b{display:block;font:600 clamp(40px,5vw,56px)/1 Inter,sans-serif;letter-spacing:-.03em;color:var(--ink);margin-bottom:10px}
@@ -120,7 +127,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:56px}
 .vm{background:var(--soft)}
 .vm .wrap{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
 .vm h3{color:var(--mute);font-size:17px;font-weight:500;margin-bottom:10px;letter-spacing:0}
-.vm p{font:600 clamp(22px,2.4vw,28px)/1.3 Inter,sans-serif;letter-spacing:-.015em;margin:0}
+.vm p{font:500 clamp(20px,2.2vw,26px)/1.35 Inter,sans-serif;letter-spacing:-.015em;margin:0}
 </style>
 <section class="band vm" id="vision">
  <div class="wrap">
@@ -174,7 +181,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:56px}
 .yr{display:grid;grid-template-columns:80px minmax(0,1fr);gap:14px;align-items:start;background:var(--soft);border-radius:16px;padding:18px}
 .yr b{font:600 15px Inter,sans-serif;color:var(--ink)}
 .yr p{margin:0;font-size:15.5px}
-.bar{height:6px;border-radius:3px;background:var(--blue);margin-top:10px}
+.yr em{display:block;font-style:normal;font-weight:600;color:var(--blue);margin-bottom:4px}
 </style>
 <section class="band impact" id="impact">
  <div class="wrap">
@@ -192,9 +199,9 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:56px}
   <div>
    <h2 data-i="r1">Our three-year plan</h2>
    <div class="road">
-    <div class="yr"><b data-i="r2">Year 1</b><div><p data-i="r2d">Pilot cohort of 20 SMEs in Bamako, focused on agri-tech, renewable energy and digital services. Build the UK mentor network and publish a first impact report.</p><div class="bar" style="width:20%"></div></div></div>
-    <div class="yr"><b data-i="r3">Year 2</b><div><p data-i="r3d">Grow to 50, then 100 ventures. Partner with commercial banks and expand to Ségou and Sikasso.</p><div class="bar" style="width:60%"></div></div></div>
-    <div class="yr"><b data-i="r4">Year 3</b><div><p data-i="r4d">Launch an annual Mali–UK Innovation Fair and take the model to neighbouring markets.</p><div class="bar" style="width:100%"></div></div></div>
+    <div class="yr"><b data-i="r2">Year 1</b><div><em data-i="r2m">20 SMEs</em><p data-i="r2d">Pilot cohort of 20 SMEs in Bamako, focused on agri-tech, renewable energy and digital services. Build the UK mentor network and publish a first impact report.</p></div></div>
+    <div class="yr"><b data-i="r3">Year 2</b><div><em data-i="r3m">50–100 ventures</em><p data-i="r3d">Grow to 50, then 100 ventures. Partner with commercial banks and expand to Ségou and Sikasso.</p></div></div>
+    <div class="yr"><b data-i="r4">Year 3</b><div><em data-i="r4m">Regional reach</em><p data-i="r4d">Launch an annual Mali–UK Innovation Fair and take the model to neighbouring markets.</p></div></div>
    </div>
    <p class="src" style="margin-top:14px" data-i="r5">What we measure: business survival, revenue growth, jobs created and access to finance.</p>
   </div>
@@ -274,13 +281,14 @@ textarea{min-height:120px;resize:vertical}
      </select></label>
     <label for="em"><span data-i="l3">Email</span><input id="em" type="email" autocomplete="email"></label>
     <label for="ms"><span data-i="l4">Message</span><textarea id="ms"></textarea></label>
-    <a class="btn solid" id="send" href="https://wa.me/22372417003" data-i="l5">Send via WhatsApp</a>
+    <a class="btn solid" id="send" target="_blank" rel="noopener" href="https://wa.me/22372417003" data-i="l5">Send via WhatsApp</a>
+    <p class="note" id="err" role="alert" style="color:#d70015;display:none" data-i="l7">Please add your name and a short message first.</p>
     <p class="note" data-i="l6">Your message opens in WhatsApp, ready to send. Email submissions are coming soon.</p>
    </form>
    <div class="wa">
     <p style="margin:0" data-i="k1">Prefer to talk directly?</p>
     <b>+223 72 41 70 03</b>
-    <a class="btn" href="https://wa.me/22372417003" data-i="k2">Chat on WhatsApp</a>
+    <a class="btn" target="_blank" rel="noopener" href="https://wa.me/22372417003" data-i="k2">Chat on WhatsApp</a>
     <p class="note" style="margin-top:8px" data-i="k3">London, United Kingdom · Bamako, Mali</p>
    </div>
   </div>
@@ -358,6 +366,7 @@ j5:"Partenaires et financeurs",j5d:"Banques, fondations, ONG et universités qui
 l1:"Votre nom",l2:"Je suis intéressé(e) en tant que",o_m:"Mentor",o_e:"Entrepreneur",o_p:"Partenaire ou financeur",o_o:"Autre",l3:"E-mail",l4:"Message",l5:"Envoyer via WhatsApp",
 l6:"Votre message s'ouvre dans WhatsApp, prêt à être envoyé. L'envoi par e-mail arrive bientôt.",
 k1:"Vous préférez échanger directement ?",k2:"Discuter sur WhatsApp",k3:"Londres, Royaume-Uni · Bamako, Mali",
+r2m:"20 PME",r3m:"50 à 100 entreprises",r4m:"Portée régionale",l7:"Merci d'indiquer votre nom et un court message.",
 ft:"Relier les entrepreneurs maliens à l'innovation britannique"
 };
 const EN={};
@@ -388,6 +397,8 @@ const build=()=>{
 };
 ['nm','rl','em','ms'].forEach(id=>$(id).addEventListener('input',build));
 $('f').addEventListener('submit',e=>e.preventDefault());
+document.querySelectorAll('[data-role]').forEach(a=>a.addEventListener('click',()=>{$('rl').value=a.dataset.role;build()}));
+$('send').addEventListener('click',e=>{if(!$('nm').value.trim()||!$('ms').value.trim()){e.preventDefault();$('err').style.display='block';($('nm').value.trim()?$('ms'):$('nm')).focus()}else $('err').style.display='none'});
 $('en').addEventListener('click',()=>setLang('en'));
 $('fr').addEventListener('click',()=>setLang('fr'));
 let saved='en';try{saved=localStorage.getItem('jb-lang')||'en'}catch(e){}
