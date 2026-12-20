@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JigiBridge</title>
+<meta name="claude:search" content="A minimal one-page website for JigiBridge, a UK–Mali mentorship hub that connects Malian entrepreneurs with UK mentors and funders for post-funding support. It covers the problem, vision and mission, programme, impact, the founder and how to get involved, with an English and French toggle. Light, minimal white and soft-grey design with blue accents and an illustrated bridge banner.">
+<meta name="description" content="JigiBridge connects Malian entrepreneurs with UK mentors, business leaders and funders for long-term, post-funding support.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root,:root[data-theme]{color-scheme:light;--bg:#ffffff;--soft:#f5f5f7;--ink:#1d1d1f;--mute:#6e6e73;--blue:#0071e3;--line:#e5e5ea}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:600;line-height:1.08;letter-spacing:-.02em;margin:0 0 .5em}
+h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:20px;line-height:1.25}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lead{font-size:18px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:500;text-decoration:none;border:1px solid var(--blue);color:var(--blue);font-size:15.5px}
+.btn.solid{background:var(--blue);color:#fff}
+.src{font-size:13px;color:var(--mute)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.82);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:56px}
+.logo{font:600 20px Inter,sans-serif;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
+.logo span{color:var(--blue)}
+.links{display:flex;gap:22px;font-size:14px}
+.links a{text-decoration:none;opacity:.8}.links a:hover{opacity:1}
+.lang{display:flex;background:var(--soft);border-radius:999px;padding:3px}
+.lang button{all:unset;cursor:pointer;padding:6px 12px;font-size:13.5px;font-weight:600;min-height:30px;display:flex;align-items:center;border-radius:999px;color:var(--mute)}
+.lang button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+@media(max-width:860px){.links{display:none}}
+</style>
+<nav aria-label="Main">
+ <div class="wrap">
+  <a class="logo" href="#top">Jigi<span>Bridge</span></a>
+  <div class="links">
+   <a href="#problem" data-i="n1">The problem</a>
+   <a href="#programme" data-i="n2">Programme</a>
+   <a href="#impact" data-i="n3">Impact</a>
+   <a href="#founder" data-i="n4">Founder</a>
+   <a href="#join" data-i="n5">Get involved</a>
+  </div>
+  <div class="lang" role="group" aria-label="Language">
+   <button id="en" aria-pressed="true">EN</button><button id="fr" aria-pressed="false">FR</button>
+  </div>
+ </div>
+</nav>
+
+<style>
+.hero{background:var(--bg);padding-bottom:0;text-align:center}
+.hero .wrap{display:grid;gap:28px}
+.hero h1{font-size:clamp(38px,6vw,68px);max-width:16ch;margin-inline:auto}
+.hero .lead{max-width:58ch;margin-inline:auto;font-size:19px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;justify-content:center}
+.hero img{width:100%;margin-top:20px;border-radius:22px}
+.hero{padding-bottom:clamp(40px,6vw,80px)}
+.tag{font-size:15px;font-weight:500;color:var(--mute);margin-bottom:10px}
+</style>
+<header class="band hero" id="top">
+ <div class="wrap">
+  <div>
+   <p class="tag" data-i="h0">UK–Mali mentorship hub · Launching 2027</p>
+   <h1 data-i="h1">Connecting Malian entrepreneurs to UK innovation</h1>
+   <p class="lead" data-i="h2">JigiBridge gives young Malian businesses what usually disappears after the funding arrives: long-term mentoring from UK business experts, practical coaching and a path to finance.</p>
+   <div class="cta">
+    <a class="btn solid" href="#join" data-i="h3">Become a mentor</a>
+    <a class="btn" href="#join" data-i="h4">Apply as an entrepreneur</a>
+    <a class="btn" href="#join" data-i="h5">Partner with us</a>
+   </div>
+  </div>
+  <img src="hero.jpg" width="1390" height="594" alt="Illustration of Malian entrepreneurs and UK mentors meeting in the middle of a bridge, with Bamako on one side" data-ia="halt">
+ </div>
+</header>
+
+<style>
+.prob .wrap{display:grid;gap:36px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.prob .wrap{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.stat{background:var(--soft);border-radius:18px;padding:26px}
+.stat b{display:block;font:600 clamp(40px,5vw,56px)/1 Inter,sans-serif;letter-spacing:-.03em;color:var(--ink);margin-bottom:10px}
+.stat span{font-size:15px}
+.gaps{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.gaps li{padding:14px 18px;background:var(--soft);border-radius:14px}
+</style>
+<section class="band prob" id="problem">
+ <div class="wrap">
+  <div>
+   <h2 data-i="p1">Funding is not the finish line</h2>
+   <p data-i="p2">Across Mali, programmes train young entrepreneurs and award seed capital. Yet many of these businesses close within their first years. The money arrives; the support stops.</p>
+   <p data-i="p3">We see three gaps behind these failures:</p>
+   <ul class="gaps">
+    <li data-i="g1">Training stays theoretical and is hard to apply to a real business.</li>
+    <li data-i="g2">Mentoring ends when the programme ends, just when founders need it most.</li>
+    <li data-i="g3">Banks and entrepreneurs stay disconnected: collateral, paperwork and high interest rates keep credit out of reach.</li>
+   </ul>
+  </div>
+  <div>
+   <div class="stats">
+    <div class="stat"><b>52%</b><span data-i="s2">of Malian SMEs refused bank credit say it was for lack of collateral</span></div>
+    <div class="stat"><b>87%</b><span data-i="s3">of business units in Mali operate informally</span></div>
+   </div>
+   <p class="src" style="margin-top:12px" data-i="s5">Sources: Government of Mali, Stratégie Nationale de l'Entrepreneuriat 2025–2029; INSTAT Mali, Recensement Général des Unités Économiques (2023).</p>
+  </div>
+ </div>
+</section>
+
+<style>
+.vm{background:var(--soft)}
+.vm .wrap{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.vm h3{color:var(--mute);font-size:17px;font-weight:500;margin-bottom:10px;letter-spacing:0}
+.vm p{font:600 clamp(22px,2.4vw,28px)/1.3 Inter,sans-serif;letter-spacing:-.015em;margin:0}
+</style>
+<section class="band vm" id="vision">
+ <div class="wrap">
+  <div><h3 data-i="v1">Our vision</h3><p data-i="v2">A Mali where young entrepreneurs do not just start businesses, but build ones that survive, create jobs and reach new markets.</p></div>
+  <div><h3 data-i="v3">Our mission</h3><p data-i="v4">To connect Malian start-ups and SMEs with UK mentors, academic experts and business leaders for long-term, post-funding support, so they become bankable and scale sustainably.</p></div>
+ </div>
+</section>
+
+<style>
+.offer{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:28px}
+.card{background:var(--soft);border-radius:18px;padding:24px}
+.card p{margin:0;font-size:15.5px;color:var(--mute)}
+.steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:36px;counter-reset:s}
+.step{border-top:1px solid var(--line);padding-top:16px}
+.step h3::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-size:14px;margin-right:10px}
+.who{margin-top:32px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.who div{border:1px solid var(--line);border-radius:18px;padding:22px}
+</style>
+<section class="band" id="programme">
+ <div class="wrap">
+  <h2 data-i="o1">What JigiBridge does</h2>
+  <p class="lead" data-i="o2">A structured 6 to 12-month post-funding programme, delivered through a hub in Bamako and online one-to-one sessions with mentors in the UK.</p>
+  <div class="offer">
+   <div class="card"><h3 data-i="c1">Mentor matching</h3><p data-i="c1d">Each founder is paired with a UK mentor chosen for their sector and their challenges.</p></div>
+   <div class="card"><h3 data-i="c2">Business audit</h3><p data-i="c2d">A practical diagnosis of operations, finances and governance, with clear priorities.</p></div>
+   <div class="card"><h3 data-i="c3">Investment readiness</h3><p data-i="c3d">Financial reporting, pitch refinement and preparation for bank and investor conversations.</p></div>
+   <div class="card"><h3 data-i="c4">Progress tracking</h3><p data-i="c4d">Simple KPIs followed together, so growth is measured, not guessed.</p></div>
+   <div class="card"><h3 data-i="c5">Founder circles</h3><p data-i="c5d">Peer groups where founders share problems and solutions with each other.</p></div>
+   <div class="card"><h3 data-i="c6">Formalisation support</h3><p data-i="c6d">Guidance on registration, governance and protecting intellectual property.</p></div>
+  </div>
+  <h2 style="margin-top:56px" data-i="w1">How it works</h2>
+  <div class="steps">
+   <div class="step"><h3 data-i="w2">Apply and screen</h3><p data-i="w2d">Founders apply. We shortlist businesses that are already operating, have raised some funding and want to grow.</p></div>
+   <div class="step"><h3 data-i="w3">Audit and match</h3><p data-i="w3d">Each selected business gets a diagnostic audit and is matched with the right UK mentor.</p></div>
+   <div class="step"><h3 data-i="w4">Mentor and track</h3><p data-i="w4d">Fortnightly one-to-one sessions, with regular progress reports for founder, mentor and partners.</p></div>
+  </div>
+  <div class="who">
+   <div><h3 data-i="u1">Early-stage founders</h3><p style="margin:0" data-i="u1d">Aged 18 to 40, with strong technical or product skills, who need management and execution support.</p></div>
+   <div><h3 data-i="u2">Growing SMEs</h3><p style="margin:0" data-i="u2d">Businesses seeking post-seed expansion, formal registration and access to bank finance.</p></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.impact{background:var(--bg)}
+.impact .wrap{display:grid;gap:40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.bring{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.bring li{padding-left:28px;position:relative}
+.bring li::before{content:"";position:absolute;left:0;top:.55em;width:12px;height:12px;border-radius:50%;background:var(--blue)}
+.road{display:grid;gap:12px}
+.yr{display:grid;grid-template-columns:80px minmax(0,1fr);gap:14px;align-items:start;background:var(--soft);border-radius:16px;padding:18px}
+.yr b{font:600 15px Inter,sans-serif;color:var(--ink)}
+.yr p{margin:0;font-size:15.5px}
+.bar{height:6px;border-radius:3px;background:var(--blue);margin-top:10px}
+</style>
+<section class="band impact" id="impact">
+ <div class="wrap">
+  <div>
+   <h2 data-i="i1">What UK expertise brings to Mali</h2>
+   <p data-i="i2">The UK has a deep pool of founders, executives and advisers who have built and scaled businesses. JigiBridge brings that practical experience to Malian entrepreneurs who know their markets but rarely get this kind of support.</p>
+   <ul class="bring">
+    <li data-i="b1">Management and execution skills learned from people who have done it</li>
+    <li data-i="b2">Financial discipline and reporting that banks and investors trust</li>
+    <li data-i="b3">Investment readiness: pitching, planning and negotiating</li>
+    <li data-i="b4">Accountability that continues long after the funding</li>
+    <li data-i="b5">Networks that open doors to partners and new markets</li>
+   </ul>
+  </div>
+  <div>
+   <h2 data-i="r1">Our three-year plan</h2>
+   <div class="road">
+    <div class="yr"><b data-i="r2">Year 1</b><div><p data-i="r2d">Pilot cohort of 20 SMEs in Bamako, focused on agri-tech, renewable energy and digital services. Build the UK mentor network and publish a first impact report.</p><div class="bar" style="width:20%"></div></div></div>
+    <div class="yr"><b data-i="r3">Year 2</b><div><p data-i="r3d">Grow to 50, then 100 ventures. Partner with commercial banks and expand to Ségou and Sikasso.</p><div class="bar" style="width:60%"></div></div></div>
+    <div class="yr"><b data-i="r4">Year 3</b><div><p data-i="r4d">Launch an annual Mali–UK Innovation Fair and take the model to neighbouring markets.</p><div class="bar" style="width:100%"></div></div></div>
+   </div>
+   <p class="src" style="margin-top:14px" data-i="r5">What we measure: business survival, revenue growth, jobs created and access to finance.</p>
+  </div>
+ </div>
+</section>
+
+<style>
+.founder .wrap{display:grid;gap:40px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.founder .wrap{grid-template-columns:minmax(0,4fr) minmax(0,7fr);align-items:start}}
+.founder{background:var(--soft)}
+.founder img{border-radius:22px;aspect-ratio:1;object-fit:cover;width:100%}
+.figs{display:flex;flex-wrap:wrap;gap:28px;margin:8px 0 22px}
+.figs b{display:block;font:600 44px/1 Inter,sans-serif;letter-spacing:-.03em;color:var(--ink)}
+.figs span{font-size:14.5px;color:var(--mute)}
+.cv{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.cv li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.cv li span{color:var(--mute);font-size:14.5px;white-space:nowrap}
+</style>
+<section class="band founder" id="founder">
+ <div class="wrap">
+  <img src="badra.jpg" width="640" height="640" alt="Badra Aliou Doumbia speaking at a training session" data-ia="balt">
+  <div>
+   <p class="tag" data-i="f0">Founder</p>
+   <h2>Badra Aliou Doumbia</h2>
+   <div class="figs">
+    <div><b>10+</b><span data-i="f1">years in Mali's entrepreneurship ecosystem</span></div>
+    <div><b>4,000+</b><span data-i="f2">young entrepreneurs trained with partners</span></div>
+   </div>
+   <p data-i="f3">Badra has spent more than a decade helping young Malians build businesses instead of waiting for jobs. With the Tony Elumelu Foundation and UNDP, he managed and coordinated youth entrepreneurship programmes in Mali and the Sahel–Lake Chad region, where the strongest participants received seed capital.</p>
+   <p data-i="f4">Watching funded businesses fail for lack of follow-up support led him to create JigiBridge. He is now in London as a Chevening Scholar, studying entrepreneurship and innovation and building the UK side of the bridge.</p>
+   <ul class="cv">
+    <li><span style="color:inherit;white-space:normal" data-i="x1">Chevening Scholar, UK Government</span><span>2026–27</span></li>
+    <li><span style="color:inherit;white-space:normal" data-i="x2">MSc Entrepreneurship and Innovation, Birkbeck, University of London</span><span>2026–27</span></li>
+    <li><span style="color:inherit;white-space:normal" data-i="x3">UX Researcher, YUX Design</span><span>2023–</span></li>
+    <li><span style="color:inherit;white-space:normal" data-i="x4">Consultant, IFC (International Finance Corporation)</span><span>2022–23</span></li>
+    <li><span style="color:inherit;white-space:normal" data-i="x5">Programme Coordinator, TEF × UNDP Mali Programme</span><span>2022</span></li>
+    <li><span style="color:inherit;white-space:normal" data-i="x6">Consultant, TEF × UNDP Mali Programme</span><span>2020–21</span></li>
+    <li><span style="color:inherit;white-space:normal" data-i="x7">Programme Manager, TEF × UNDP Sahel Programme</span><span>2019–20</span></li>
+    <li><span style="color:inherit;white-space:normal" data-i="x8">Founder, Institute for Cultural Relations Policy, Mali</span><span></span></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<style>
+.join{background:var(--bg)}
+.roles{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin:28px 0 40px}
+.role{background:var(--soft);border-radius:18px;padding:24px}
+.role p{margin:0;font-size:15.5px;color:var(--mute)}
+.contact{display:grid;gap:36px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:14.5px;font-weight:500}
+input,select,textarea{font:16px Inter,sans-serif;padding:12px 14px;border-radius:12px;border:1px solid #d2d2d7;background:#fff;color:var(--ink);width:100%}
+textarea{min-height:120px;resize:vertical}
+.wa{display:grid;gap:10px;align-content:start}
+.wa b{font:600 28px Inter,sans-serif;letter-spacing:-.02em}
+.note{font-size:13.5px;color:var(--mute)}
+</style>
+<section class="band join" id="join">
+ <div class="wrap">
+  <h2 data-i="j1">Build the bridge with us</h2>
+  <p class="lead" data-i="j2">JigiBridge is preparing its first cohort. We are looking for people who want to help Malian businesses survive and grow.</p>
+  <div class="roles">
+   <div class="role"><h3 data-i="j3">Mentors</h3><p data-i="j3d">Founders, executives and professionals in the UK, including Chevening alumni, willing to guide a Malian entrepreneur through regular online sessions.</p></div>
+   <div class="role"><h3 data-i="j4">Entrepreneurs</h3><p data-i="j4d">Malian founders with an operating business, some funding already raised and the ambition to scale.</p></div>
+   <div class="role"><h3 data-i="j5">Partners and funders</h3><p data-i="j5d">Banks, foundations, NGOs and universities who want to sponsor cohort places or co-fund the programme.</p></div>
+  </div>
+  <div class="contact">
+   <form id="f" novalidate>
+    <label for="nm"><span data-i="l1">Your name</span><input id="nm" autocomplete="name" required></label>
+    <label for="rl"><span data-i="l2">I am interested as</span>
+     <select id="rl">
+      <option value="Mentor" data-i="o_m">A mentor</option>
+      <option value="Entrepreneur" data-i="o_e">An entrepreneur</option>
+      <option value="Partner / funder" data-i="o_p">A partner or funder</option>
+      <option value="Other" data-i="o_o">Other</option>
+     </select></label>
+    <label for="em"><span data-i="l3">Email</span><input id="em" type="email" autocomplete="email"></label>
+    <label for="ms"><span data-i="l4">Message</span><textarea id="ms"></textarea></label>
+    <a class="btn solid" id="send" href="https://wa.me/22372417003" data-i="l5">Send via WhatsApp</a>
+    <p class="note" data-i="l6">Your message opens in WhatsApp, ready to send. Email submissions are coming soon.</p>
+   </form>
+   <div class="wa">
+    <p style="margin:0" data-i="k1">Prefer to talk directly?</p>
+    <b>+223 72 41 70 03</b>
+    <a class="btn" href="https://wa.me/22372417003" data-i="k2">Chat on WhatsApp</a>
+    <p class="note" style="margin-top:8px" data-i="k3">London, United Kingdom · Bamako, Mali</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+footer{background:var(--soft);color:var(--mute);border-top:1px solid var(--line);padding:24px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+</style>
+<footer>
+ <div class="wrap">
+  <span>© 2026 JigiBridge</span>
+  <span data-i="ft">Connecting Malian entrepreneurs to UK innovation</span>
+ </div>
+</footer>
+
+<script>
+{
+const FR={
+n1:"Le problème",n2:"Programme",n3:"Impact",n4:"Fondateur",n5:"Nous rejoindre",
+h0:"Hub de mentorat Royaume-Uni–Mali · Lancement en 2027",
+h1:"Relier les entrepreneurs maliens à l'innovation britannique",
+h2:"JigiBridge offre aux jeunes entreprises maliennes ce qui disparaît souvent après le financement : un mentorat durable par des experts britanniques, un accompagnement concret et un accès au financement.",
+h3:"Devenir mentor",h4:"Candidater comme entrepreneur",h5:"Devenir partenaire",
+halt:"Illustration d'entrepreneurs maliens et de mentors britanniques se rejoignant au milieu d'un pont, avec Bamako d'un côté",
+p1:"Le financement n'est pas la ligne d'arrivée",
+p2:"Au Mali, de nombreux programmes forment de jeunes entrepreneurs et leur accordent un capital d'amorçage. Pourtant, beaucoup de ces entreprises ferment dès leurs premières années. L'argent arrive, l'accompagnement s'arrête.",
+p3:"Nous identifions trois lacunes derrière ces échecs :",
+g1:"La formation reste théorique et difficile à appliquer à une vraie entreprise.",
+g2:"Le mentorat s'arrête avec le programme, au moment où les fondateurs en ont le plus besoin.",
+g3:"Banques et entrepreneurs restent déconnectés : garanties, dossiers et taux élevés éloignent le crédit.",
+s1:"des entreprises créées par des jeunes dans un programme national ont échoué dès leurs premières années",
+s2:"des PME maliennes à qui un crédit a été refusé citent le manque de garanties",
+s3:"des unités économiques au Mali sont informelles",
+s4:"jeunes diplômés arrivent chaque année sur le marché du travail",
+s5:"Sources : Gouvernement du Mali, Stratégie Nationale de l'Entrepreneuriat 2025–2029 ; INSTAT Mali, Recensement Général des Unités Économiques (2023).",
+v1:"Notre vision",v2:"Un Mali où les jeunes entrepreneurs ne se contentent pas de créer des entreprises, mais bâtissent des entreprises qui durent, créent des emplois et conquièrent de nouveaux marchés.",
+v3:"Notre mission",v4:"Relier les start-up et PME maliennes à des mentors, experts universitaires et dirigeants britanniques pour un accompagnement durable après le financement, afin qu'elles deviennent bancables et se développent de façon pérenne.",
+o1:"Ce que fait JigiBridge",o2:"Un programme structuré de 6 à 12 mois après le financement, mené depuis un hub à Bamako et par des séances individuelles en ligne avec des mentors au Royaume-Uni.",
+c1:"Mise en relation avec un mentor",c1d:"Chaque fondateur est associé à un mentor britannique choisi selon son secteur et ses défis.",
+c2:"Diagnostic d'entreprise",c2d:"Un diagnostic concret des opérations, des finances et de la gouvernance, avec des priorités claires.",
+c3:"Préparation à l'investissement",c3d:"Reporting financier, amélioration du pitch et préparation aux échanges avec banques et investisseurs.",
+c4:"Suivi des progrès",c4d:"Des indicateurs simples suivis ensemble, pour mesurer la croissance plutôt que la deviner.",
+c5:"Cercles de fondateurs",c5d:"Des groupes de pairs où les fondateurs partagent problèmes et solutions.",
+c6:"Appui à la formalisation",c6d:"Conseils sur l'immatriculation, la gouvernance et la protection de la propriété intellectuelle.",
+w1:"Comment ça marche",
+w2:"Candidature et sélection",w2d:"Les fondateurs candidatent. Nous retenons des entreprises déjà en activité, ayant obtenu un financement et souhaitant grandir.",
+w3:"Diagnostic et mise en relation",w3d:"Chaque entreprise retenue reçoit un diagnostic et est associée au bon mentor britannique.",
+w4:"Mentorat et suivi",w4d:"Des séances individuelles toutes les deux semaines, avec des rapports de progrès réguliers pour le fondateur, le mentor et les partenaires.",
+u1:"Fondateurs en phase de démarrage",u1d:"De 18 à 40 ans, avec de solides compétences techniques ou produit, qui ont besoin d'appui en gestion et en exécution.",
+u2:"PME en croissance",u2d:"Des entreprises qui visent l'expansion après l'amorçage, la formalisation et l'accès au crédit bancaire.",
+i1:"Ce que l'expertise britannique apporte au Mali",
+i2:"Le Royaume-Uni compte de nombreux fondateurs, dirigeants et conseillers qui ont créé et développé des entreprises. JigiBridge met cette expérience au service d'entrepreneurs maliens qui connaissent leurs marchés mais bénéficient rarement de ce type d'accompagnement.",
+b1:"Des compétences de gestion apprises auprès de ceux qui l'ont fait",
+b2:"Une discipline et un reporting financiers qui inspirent confiance aux banques et investisseurs",
+b3:"La préparation à l'investissement : pitch, planification et négociation",
+b4:"Un suivi qui continue bien après le financement",
+b5:"Des réseaux qui ouvrent l'accès à des partenaires et à de nouveaux marchés",
+r1:"Notre plan sur trois ans",
+r2:"Année 1",r2d:"Cohorte pilote de 20 PME à Bamako, dans l'agritech, les énergies renouvelables et les services numériques. Construction du réseau de mentors et premier rapport d'impact.",
+r3:"Année 2",r3d:"Passage à 50 puis 100 entreprises. Partenariats avec des banques commerciales et extension à Ségou et Sikasso.",
+r4:"Année 3",r4d:"Lancement d'un salon annuel Mali–Royaume-Uni de l'innovation et extension aux marchés voisins.",
+r5:"Ce que nous mesurons : survie des entreprises, croissance du chiffre d'affaires, emplois créés et accès au financement.",
+f0:"Fondateur",
+balt:"Badra Aliou Doumbia prenant la parole lors d'une session de formation",
+f1:"ans dans l'écosystème entrepreneurial malien",f2:"jeunes entrepreneurs formés avec des partenaires",
+f3:"Depuis plus de dix ans, Badra aide de jeunes Maliens à créer des entreprises plutôt qu'à attendre un emploi. Avec la Fondation Tony Elumelu et le PNUD, il a dirigé et coordonné des programmes d'entrepreneuriat des jeunes au Mali et dans la région Sahel–Lac Tchad, où les meilleurs participants ont reçu un capital d'amorçage.",
+f4:"Voir des entreprises financées échouer faute de suivi l'a conduit à créer JigiBridge. Il est aujourd'hui à Londres en tant que boursier Chevening, où il étudie l'entrepreneuriat et l'innovation et construit le côté britannique du pont.",
+x1:"Boursier Chevening, gouvernement britannique",x2:"MSc Entrepreneuriat et Innovation, Birkbeck, Université de Londres",x3:"Chercheur UX, YUX Design",x4:"Consultant, IFC (Société financière internationale)",x5:"Coordinateur de programme, programme TEF × PNUD Mali",x6:"Consultant, programme TEF × PNUD Mali",x7:"Chef de programme, programme TEF × PNUD Sahel",x8:"Fondateur, Institute for Cultural Relations Policy, Mali",
+j1:"Construisez le pont avec nous",j2:"JigiBridge prépare sa première cohorte. Nous cherchons des personnes qui veulent aider les entreprises maliennes à durer et à grandir.",
+j3:"Mentors",j3d:"Fondateurs, dirigeants et professionnels au Royaume-Uni, dont des anciens de Chevening, prêts à accompagner un entrepreneur malien lors de séances régulières en ligne.",
+j4:"Entrepreneurs",j4d:"Fondateurs maliens avec une entreprise en activité, un premier financement obtenu et l'ambition de grandir.",
+j5:"Partenaires et financeurs",j5d:"Banques, fondations, ONG et universités qui souhaitent parrainer des places dans une cohorte ou cofinancer le programme.",
+l1:"Votre nom",l2:"Je suis intéressé(e) en tant que",o_m:"Mentor",o_e:"Entrepreneur",o_p:"Partenaire ou financeur",o_o:"Autre",l3:"E-mail",l4:"Message",l5:"Envoyer via WhatsApp",
+l6:"Votre message s'ouvre dans WhatsApp, prêt à être envoyé. L'envoi par e-mail arrive bientôt.",
+k1:"Vous préférez échanger directement ?",k2:"Discuter sur WhatsApp",k3:"Londres, Royaume-Uni · Bamako, Mali",
+ft:"Relier les entrepreneurs maliens à l'innovation britannique"
+};
+const EN={};
+const els=document.querySelectorAll('[data-i]'),alts=document.querySelectorAll('[data-ia]');
+els.forEach(e=>EN[e.dataset.i]=e.textContent);
+alts.forEach(e=>EN[e.dataset.ia]=e.alt);
+let lang='en';
+const setLang=l=>{
+ lang=l;const d=l==='fr'?FR:EN;
+ els.forEach(e=>{const v=d[e.dataset.i];if(v)e.textContent=v});
+ alts.forEach(e=>{const v=d[e.dataset.ia];if(v)e.alt=v});
+ document.documentElement.lang=l;
+ document.getElementById('en').setAttribute('aria-pressed',l==='en');
+ document.getElementById('fr').setAttribute('aria-pressed',l==='fr');
+ try{localStorage.setItem('jb-lang',l)}catch(e){}
+ build();
+};
+const $=id=>document.getElementById(id);
+const build=()=>{
+ const fr=lang==='fr';
+ const lines=[
+  (fr?'Bonjour JigiBridge, je m\'appelle ':'Hello JigiBridge, my name is ')+($('nm').value.trim()||'…')+'.',
+  (fr?'Intérêt : ':'Interested as: ')+$('rl').options[$('rl').selectedIndex].textContent,
+  $('em').value.trim()?((fr?'E-mail : ':'Email: ')+$('em').value.trim()):'',
+  $('ms').value.trim()
+ ].filter(Boolean);
+ $('send').href='https://wa.me/22372417003?text='+encodeURIComponent(lines.join('\n'));
+};
+['nm','rl','em','ms'].forEach(id=>$(id).addEventListener('input',build));
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('en').addEventListener('click',()=>setLang('en'));
+$('fr').addEventListener('click',()=>setLang('fr'));
+let saved='en';try{saved=localStorage.getItem('jb-lang')||'en'}catch(e){}
+setLang(saved==='fr'?'fr':'en');
+}
+</script>
+</body>
+</html>
