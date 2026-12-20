@@ -18,6 +18,7 @@
 :root,:root[data-theme]{color-scheme:light;--bg:#ffffff;--soft:#f5f5f7;--ink:#1d1d1f;--mute:#6e6e73;--blue:#0071e3;--line:#e5e5ea}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(max-width:860px){html{scroll-padding-top:124px}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:600;line-height:1.08;letter-spacing:-.02em;margin:0 0 .5em}
 h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:20px;line-height:1.25}
@@ -39,14 +40,14 @@ img{max-width:100%;height:auto;display:block}
 <style>
 nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);backdrop-filter:saturate(180%) blur(16px);-webkit-backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
 nav .wrap{display:flex;align-items:center;gap:20px;min-height:56px}
-.logo{font:600 20px Inter,sans-serif;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
+.logo{font:600 20px Inter,sans-serif;letter-spacing:-.02em;text-decoration:none;margin-right:auto;padding-block:10px}
 .logo span{color:var(--blue)}
 .links{display:flex;gap:22px;font-size:14px}
-.links a{text-decoration:none;opacity:.8}.links a:hover{opacity:1}
+.links a{text-decoration:none;opacity:.8;padding-block:12px}.links a:hover{opacity:1}
 .lang{display:flex;background:var(--soft);border-radius:999px;padding:3px}
 .lang button{all:unset;cursor:pointer;padding:6px 12px;font-size:13.5px;font-weight:600;min-height:30px;display:flex;align-items:center;border-radius:999px;color:var(--mute)}
 .lang button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
-@media(max-width:860px){nav .wrap{flex-wrap:wrap;gap:8px 16px;padding-top:8px}.links{order:3;width:100%;overflow-x:auto;gap:18px;padding:4px 0 10px;scrollbar-width:none}.links a{flex:none}}
+@media(max-width:860px){nav .wrap{flex-wrap:wrap;gap:8px 16px;padding-top:8px}.links{order:3;width:100%;overflow-x:auto;gap:18px;padding:4px 0 10px;scrollbar-width:none;padding:0 24px 0 0;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}.links a{flex:none;padding-block:10px}}
 </style>
 <nav aria-label="Main">
  <div class="wrap">
@@ -70,6 +71,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:56px}
 .hero h1{font-size:clamp(34px,4.8vw,56px);max-width:16ch;margin-inline:auto}
 .hero .lead{max-width:58ch;margin-inline:auto;font-size:clamp(17px,1.6vw,19px)}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;justify-content:center}
+@media(max-width:520px){.cta{flex-direction:column;align-items:stretch;max-width:340px;margin-inline:auto}}
 .hero img{width:100%;margin-top:20px;border-radius:22px}
 .hero{padding-top:clamp(36px,5vw,64px);padding-bottom:clamp(40px,6vw,80px)}
 .tag{font-size:15px;font-weight:500;color:var(--mute);margin-bottom:10px}
@@ -98,6 +100,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:56px}
 .stat{background:var(--soft);border-radius:18px;padding:26px}
 .stat b{display:block;font:600 clamp(40px,5vw,56px)/1 Inter,sans-serif;letter-spacing:-.03em;color:var(--ink);margin-bottom:10px}
 .stat span{font-size:15px}
+@media(max-width:480px){.stats{grid-template-columns:minmax(0,1fr)}}
 .gaps{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
 .gaps li{padding:14px 18px;background:var(--soft);border-radius:14px}
 </style>
@@ -140,9 +143,10 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:56px}
 .offer{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:28px}
 .card{background:var(--soft);border-radius:18px;padding:24px}
 .card p{margin:0;font-size:15.5px;color:var(--mute)}
-.steps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:36px;counter-reset:s}
+.steps{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);margin-top:36px;counter-reset:s}
 .step{border-top:1px solid var(--line);padding-top:16px}
 .step h3::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-size:14px;margin-right:10px}
+.steps,.roles{grid-template-columns:minmax(0,1fr)!important}@media(min-width:720px){.steps,.roles{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
 .who{margin-top:32px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
 .who div{border:1px solid var(--line);border-radius:18px;padding:22px}
 </style>
@@ -181,6 +185,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:56px}
 .yr{display:grid;grid-template-columns:80px minmax(0,1fr);gap:14px;align-items:start;background:var(--soft);border-radius:16px;padding:18px}
 .yr b{font:600 15px Inter,sans-serif;color:var(--ink)}
 .yr p{margin:0;font-size:15.5px}
+@media(max-width:520px){.yr{grid-template-columns:minmax(0,1fr);gap:4px}}
 .yr em{display:block;font-style:normal;font-weight:600;color:var(--blue);margin-bottom:4px}
 </style>
 <section class="band impact" id="impact">
@@ -212,7 +217,8 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:56px}
 .founder .wrap{display:grid;gap:40px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:900px){.founder .wrap{grid-template-columns:minmax(0,4fr) minmax(0,7fr);align-items:start}}
 .founder{background:var(--soft)}
-.founder img{border-radius:22px;aspect-ratio:1;object-fit:cover;width:100%}
+.founder img{border-radius:22px;aspect-ratio:1;object-fit:cover;width:100%;max-width:380px}
+@media(min-width:900px){.founder img{max-width:none}}
 .figs{display:flex;flex-wrap:wrap;gap:28px;margin:8px 0 22px}
 .figs b{display:block;font:600 44px/1 Inter,sans-serif;letter-spacing:-.03em;color:var(--ink)}
 .figs span{font-size:14.5px;color:var(--mute)}
@@ -228,7 +234,7 @@ nav .wrap{display:flex;align-items:center;gap:20px;min-height:56px}
    <h2>Badra Aliou Doumbia</h2>
    <div class="figs">
     <div><b>10+</b><span data-i="f1">years in Mali's entrepreneurship ecosystem</span></div>
-    <div><b>4,000+</b><span data-i="f2">young entrepreneurs trained with partners</span></div>
+    <div><b data-i="f2n">4,000+</b><span data-i="f2">young entrepreneurs trained with partners</span></div>
    </div>
    <p data-i="f3">Badra has spent more than a decade helping young Malians build businesses instead of waiting for jobs. With the Tony Elumelu Foundation and UNDP, he managed and coordinated youth entrepreneurship programmes in Mali and the Sahel–Lake Chad region, where the strongest participants received seed capital.</p>
    <p data-i="f4">Watching funded businesses fail for lack of follow-up support led him to create JigiBridge. He is now in London as a Chevening Scholar, studying entrepreneurship and innovation and building the UK side of the bridge.</p>
@@ -355,7 +361,7 @@ r4:"Année 3",r4d:"Lancement d'un salon annuel Mali–Royaume-Uni de l'innovatio
 r5:"Ce que nous mesurons : survie des entreprises, croissance du chiffre d'affaires, emplois créés et accès au financement.",
 f0:"Fondateur",
 balt:"Badra Aliou Doumbia prenant la parole lors d'une session de formation",
-f1:"ans dans l'écosystème entrepreneurial malien",f2:"jeunes entrepreneurs formés avec des partenaires",
+f1:"ans dans l'écosystème entrepreneurial malien",f2n:"4 000+",f2:"jeunes entrepreneurs formés avec des partenaires",
 f3:"Depuis plus de dix ans, Badra aide de jeunes Maliens à créer des entreprises plutôt qu'à attendre un emploi. Avec la Fondation Tony Elumelu et le PNUD, il a dirigé et coordonné des programmes d'entrepreneuriat des jeunes au Mali et dans la région Sahel–Lac Tchad, où les meilleurs participants ont reçu un capital d'amorçage.",
 f4:"Voir des entreprises financées échouer faute de suivi l'a conduit à créer JigiBridge. Il est aujourd'hui à Londres en tant que boursier Chevening, où il étudie l'entrepreneuriat et l'innovation et construit le côté britannique du pont.",
 x1:"Boursier Chevening, gouvernement britannique",x2:"MSc Entrepreneuriat et Innovation, Birkbeck, Université de Londres",x3:"Chercheur UX, YUX Design",x4:"Consultant, IFC (Société financière internationale)",x5:"Coordinateur de programme, programme TEF × PNUD Mali",x6:"Consultant, programme TEF × PNUD Mali",x7:"Chef de programme, programme TEF × PNUD Sahel",x8:"Fondateur, Institute for Cultural Relations Policy, Mali",
@@ -369,6 +375,7 @@ k1:"Vous préférez échanger directement ?",k2:"Discuter sur WhatsApp",k3:"Lond
 r2m:"20 PME",r3m:"50 à 100 entreprises",r4m:"Portée régionale",l7:"Merci d'indiquer votre nom et un court message.",
 ft:"Relier les entrepreneurs maliens à l'innovation britannique"
 };
+for(const k in FR)FR[k]=FR[k].replace(/ ([?:;!»])/g,'\u00a0$1');
 const EN={};
 const els=document.querySelectorAll('[data-i]'),alts=document.querySelectorAll('[data-ia]');
 els.forEach(e=>EN[e.dataset.i]=e.textContent);
