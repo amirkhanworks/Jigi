@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JigiBridge</title>
-<meta name="claude:search" content="A minimal one-page website for JigiBridge, a UK–Mali mentorship hub that connects Malian entrepreneurs with UK mentors and funders for post-funding support. It covers the problem, vision and mission, programme, impact, the founder and how to get involved, with an English and French toggle. Light, minimal white and soft-grey design with blue accents and an illustrated bridge banner.">
+<meta name="claude:search" content="A minimal one-page website for JigiBridge, a UK–Mali mentorship hub that connects Malian entrepreneurs with UK mentors and funders for post-funding support. It covers the problem, vision and mission, programme, impact, the founder and how to get involved by WhatsApp or email, with an English and French toggle. Light, minimal white and soft-grey design with blue accents and an illustrated bridge banner.">
 <meta name="description" content="JigiBridge connects Malian entrepreneurs with UK mentors, business leaders and funders for long-term, post-funding support.">
 <meta property="og:title" content="JigiBridge – Connecting Malian entrepreneurs to UK innovation">
 <meta property="og:description" content="Long-term, post-funding mentorship for Malian start-ups and SMEs from UK business experts.">
@@ -271,6 +271,8 @@ textarea{min-height:120px;resize:vertical}
 .wa{display:grid;gap:10px;align-content:start}
 .wa b{font:600 28px Inter,sans-serif;letter-spacing:-.02em}
 .note{font-size:13.5px;color:var(--mute)}
+.sends{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.wa .mail{font-size:clamp(20px,2.4vw,26px);overflow-wrap:anywhere}
 </style>
 <section class="band join" id="join">
  <div class="wrap">
@@ -293,14 +295,20 @@ textarea{min-height:120px;resize:vertical}
      </select></label>
     <label for="em"><span data-i="l3">Email</span><input id="em" type="email" autocomplete="email"></label>
     <label for="ms"><span data-i="l4">Message</span><textarea id="ms"></textarea></label>
-    <a class="btn solid" id="send" target="_blank" rel="noopener" href="https://wa.me/22372417003" data-i="l5">Send via WhatsApp</a>
+    <div class="sends">
+     <a class="btn solid" id="send" target="_blank" rel="noopener" href="https://wa.me/22372417003" data-i="l5">Send via WhatsApp</a>
+     <a class="btn" id="sendm" href="mailto:jigibridge@gmail.com" data-i="l8">Send by email</a>
+    </div>
     <p class="note" id="err" role="alert" style="color:#d70015;display:none" data-i="l7">Please add your name and a short message first.</p>
-    <p class="note" data-i="l6">Your message opens in WhatsApp, ready to send. Email submissions are coming soon.</p>
+    <p class="note" data-i="l6">Your message opens in WhatsApp or your email app, ready to send.</p>
    </form>
    <div class="wa">
     <p style="margin:0" data-i="k1">Prefer to talk directly?</p>
     <b>+223 72 41 70 03</b>
     <a class="btn" target="_blank" rel="noopener" href="https://wa.me/22372417003" data-i="k2">Chat on WhatsApp</a>
+    <p style="margin:18px 0 0" data-i="k4">Or email us</p>
+    <b class="mail">jigibridge@gmail.com</b>
+    <a class="btn" href="mailto:jigibridge@gmail.com" data-i="k5">Email JigiBridge</a>
     <p class="note" style="margin-top:8px" data-i="k3">London, United Kingdom · Bamako, Mali</p>
    </div>
   </div>
@@ -313,7 +321,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 </style>
 <footer>
  <div class="wrap">
-  <span>© 2026 JigiBridge</span>
+  <span>© 2026 JigiBridge · <a href="mailto:jigibridge@gmail.com">jigibridge@gmail.com</a></span>
   <span data-i="ft">Connecting Malian entrepreneurs to UK innovation</span>
  </div>
 </footer>
@@ -376,7 +384,7 @@ j3:"Mentors",j3d:"Fondateurs, dirigeants et professionnels au Royaume-Uni, dont 
 j4:"Entrepreneurs",j4d:"Fondateurs maliens avec une entreprise en activité, un premier financement obtenu et l'ambition de grandir.",
 j5:"Partenaires et financeurs",j5d:"Banques, fondations, ONG et universités qui souhaitent parrainer des places dans une cohorte ou cofinancer le programme.",
 l1:"Votre nom",l2:"Je suis intéressé(e) en tant que",o_m:"Mentor",o_e:"Entrepreneur",o_p:"Partenaire ou financeur",o_o:"Autre",l3:"E-mail",l4:"Message",l5:"Envoyer via WhatsApp",
-l6:"Votre message s'ouvre dans WhatsApp, prêt à être envoyé. L'envoi par e-mail arrive bientôt.",
+l6:"Votre message s'ouvre dans WhatsApp ou votre messagerie, prêt à être envoyé.",l8:"Envoyer par e-mail",k4:"Ou écrivez-nous",k5:"Écrire à JigiBridge",
 k1:"Vous préférez échanger directement ?",k2:"Discuter sur WhatsApp",k3:"Londres, Royaume-Uni · Bamako, Mali",
 r2m:"20 PME",r3m:"50 à 100 entreprises",r4m:"Portée régionale",l7:"Merci d'indiquer votre nom et un court message.",
 ft:"Relier les entrepreneurs maliens à l'innovation britannique"
@@ -407,11 +415,12 @@ const build=()=>{
   $('ms').value.trim()
  ].filter(Boolean);
  $('send').href='https://wa.me/22372417003?text='+encodeURIComponent(lines.join('\n'));
+ $('sendm').href='mailto:jigibridge@gmail.com?subject='+encodeURIComponent('JigiBridge – '+$('rl').options[$('rl').selectedIndex].textContent)+'&body='+encodeURIComponent(lines.join('\n'));
 };
 ['nm','rl','em','ms'].forEach(id=>$(id).addEventListener('input',build));
 $('f').addEventListener('submit',e=>e.preventDefault());
 document.querySelectorAll('[data-role]').forEach(a=>a.addEventListener('click',()=>{$('rl').value=a.dataset.role;build()}));
-$('send').addEventListener('click',e=>{if(!$('nm').value.trim()||!$('ms').value.trim()){e.preventDefault();$('err').style.display='block';($('nm').value.trim()?$('ms'):$('nm')).focus()}else $('err').style.display='none'});
+['send','sendm'].forEach(id=>$(id).addEventListener('click',e=>{if(!$('nm').value.trim()||!$('ms').value.trim()){e.preventDefault();$('err').style.display='block';($('nm').value.trim()?$('ms'):$('nm')).focus()}else $('err').style.display='none'}));
 $('en').addEventListener('click',()=>setLang('en'));
 $('fr').addEventListener('click',()=>setLang('fr'));
 let saved='en';try{saved=localStorage.getItem('jb-lang')||'en'}catch(e){}
